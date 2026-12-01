@@ -2,14 +2,14 @@
 
 Figures are read straight from the Solana blockchain and updated daily.
 
-Last updated: 2026-11-29 21:34 UTC and 2026-11-29 15:34 CST (US Central). Supply slot 475511307.
+Last updated: 2026-12-01 04:28 UTC and 2026-11-30 22:28 CST (US Central). Supply slot 476031082.
 
 | Metric | Tokens | Share |
 | --- | ---: | --- |
 | Current supply | 882,972,397.693392 | 100% of current supply |
 | Burned | 117,027,602.306608 | 11.70% of original 1,000,000,000 |
-| Jupiter locked | 495,488,040.916432 | 56.12% of current supply |
-| Circulating estimate | 387,484,356.77696 | 43.88% of current supply |
+| Jupiter locked | 495,196,374.083099 | 56.08% of current supply |
+| Circulating estimate | 387,776,023.610293 | 43.92% of current supply |
 
 Burned tokens are already removed from current supply (original supply minus `getTokenSupply`). Jupiter-locked tokens are still inside current supply. Circulating estimate = current supply − Jupiter locked. This is an estimate. Staking pools are not separately identified yet, so staked tokens are still included. Liquidity-pool balances are still included too.
 
@@ -35,7 +35,7 @@ Unlock times are shown only when the escrow account matches the Jupiter Lock ves
 | `8CJPhy7xg4FAjeM7FqSBGMg9VeV28ELkbMmoab2i3MN1` | 18,333,333.333315 | 2.08% | Cliff 2026-08-04 05:15 UTC unlocks 0; then 555,555.555555 every 2,628,000 seconds (365/12 days) for 36 periods; fully unlocks 2029-08-03 05:15 UTC; next unlock 2026-12-03 21:15 UTC; claimed 1,666,666.666665 |
 | `F8cfionqBpGYSEdk5KbFBAfazvD2v9YE8ciZYdvCcP1q` | 18,049,999.999962 | 2.04% | Cliff 2026-08-13 20:15 UTC unlocks 0; then 316,666.666666 every 2,628,000 seconds (365/12 days) for 60 periods; fully unlocks 2031-08-12 20:15 UTC; next unlock 2026-12-13 12:15 UTC; claimed 949,999.999998 |
 | `6RjCHSkGut6yqyYCq94qhQCCkFSJdw3RWvJ3piMWwMc2` | 9,499,999.999962 | 1.08% | Cliff 2026-08-25 16:35 UTC unlocks 0; then 166,666.666666 every 2,628,000 seconds (365/12 days) for 60 periods; fully unlocks 2031-08-24 16:35 UTC; next unlock 2026-12-25 08:35 UTC; claimed 499,999.999998 |
-| `iwYecboj4ndmXFJesGX5ojcPyxH8X9exX4eJSoHgoAo` | 6,708,337.166659 | 0.76% | Cliff 2026-09-30 08:30 UTC unlocks 0; then 291,666.833333 every 2,628,000 seconds (365/12 days) for 24 periods; fully unlocks 2028-09-29 08:30 UTC; next unlock 2026-11-30 04:30 UTC; claimed 291,666.833333 |
+| `iwYecboj4ndmXFJesGX5ojcPyxH8X9exX4eJSoHgoAo` | 6,416,670.333326 | 0.73% | Cliff 2026-09-30 08:30 UTC unlocks 0; then 291,666.833333 every 2,628,000 seconds (365/12 days) for 24 periods; fully unlocks 2028-09-29 08:30 UTC; next unlock 2026-12-30 14:30 UTC; claimed 583,333.666666 |
 | `83WKDEjBzQtZDLWYHXJfhfh5QxgU4FfMwDGY8ojc6hBq` | 5,833,337.5 | 0.66% | Cliff 2026-09-08 15:13 UTC unlocks 0; then 583,333.75 every 2,628,000 seconds (365/12 days) for 12 periods; fully unlocks 2027-09-08 15:13 UTC; next unlock 2026-12-08 21:13 UTC; claimed 1,166,667.5 |
 | `4mEe3AnkBJ4w8WCrwd1DK1APrSt5NMUuQDDZ3J9HVpyr` | 5,000,004.16666 | 0.57% | Cliff 2026-09-23 12:09 UTC unlocks 0; then 500,000.416666 every 2,628,000 seconds (365/12 days) for 12 periods; fully unlocks 2027-09-23 12:09 UTC; next unlock 2026-12-23 18:09 UTC; claimed 1,000,000.833332 |
 | `9qZCyEWdmZhyC8S4UJEUnjGDbw8tkZ6rmFf3BGzHmZr3` | 4,166,670.83333 | 0.47% | Cliff 2026-09-16 22:10 UTC unlocks 0; then 416,667.083333 every 2,628,000 seconds (365/12 days) for 12 periods; fully unlocks 2027-09-16 22:10 UTC; next unlock 2026-12-17 04:10 UTC; claimed 833,334.166666 |
@@ -46,7 +46,7 @@ Largest token accounts were taken from a full getProgramAccounts scan of this mi
 
 | # | Token account | Owner | Amount | % of supply | Label |
 | ---: | --- | --- | ---: | ---: | --- |
-| 1 | `CqB9eSKWoLszxYQVihafRggeJmEq96TqdiGwb9Xg1H6n` | `7Z82HCGMkKh1z9aXEduPTnZc42aRV3R3ruCxeh1XZgqn` | 265,474,019.412255 | 30.07% | Liquidity pool (PumpSwap) |
+| 1 | `CqB9eSKWoLszxYQVihafRggeJmEq96TqdiGwb9Xg1H6n` | `7Z82HCGMkKh1z9aXEduPTnZc42aRV3R3ruCxeh1XZgqn` | 268,409,546.09604 | 30.40% | Liquidity pool (PumpSwap) |
 | 2 | `8gMyiQthfzx4t1LyBJHQbZD5469P4CbW3wS4rW28KMrG` | `7upKqUpChoancUwHCEv7RWYnyrjqhq8U44syv1nV42kB` | 130,000,003.99992 | 14.72% | Jupiter Lock |
 | 3 | `4Sk5rB4TBFWvkDWFspbK3JWHwjsyUPiQSrcbcnTLJheD` | `Fi5k3MW1ycvx3cq2sXA7SxYyUPErjkZMfLNuGgA7fWU1` | 101,000,000 | 11.44% | Jupiter Lock |
 | 4 | `8pmngsdWyttyJPXoxTPLo4UYN9WgWHEYyouRgGNRAXvg` | `Gg2FhWHQwQAkjgGdEsq1JKWpPXVCtHL4FAwXpfe8HMyh` | 56,063,020.583301 | 6.35% | Jupiter Lock |
@@ -59,13 +59,13 @@ Largest token accounts were taken from a full getProgramAccounts scan of this mi
 | 11 | `E1GJvJpjshycim3nyaa2whdbx1pnnDVPQZD8JwokNGt1` | `8CJPhy7xg4FAjeM7FqSBGMg9VeV28ELkbMmoab2i3MN1` | 18,333,333.333315 | 2.08% | Jupiter Lock |
 | 12 | `9ot5APgSYobTfTyHVb1pFSiGyd7EaFdCF5m9kx7MBWXH` | `F8cfionqBpGYSEdk5KbFBAfazvD2v9YE8ciZYdvCcP1q` | 18,049,999.999962 | 2.04% | Jupiter Lock |
 | 13 | `23cj9KNLZ9mQVT7CDu94iERPfDxtErLcC1gpzJ5m2fxq` | `6RjCHSkGut6yqyYCq94qhQCCkFSJdw3RWvJ3piMWwMc2` | 9,499,999.999962 | 1.08% | Jupiter Lock |
-| 14 | `C6ZCS4uRcBiGnGUEHNb6q4qKbJC9fKTEZKTmVehAqQKm` | `iwYecboj4ndmXFJesGX5ojcPyxH8X9exX4eJSoHgoAo` | 6,708,337.166659 | 0.76% | Jupiter Lock |
-| 15 | `Fxot2Q3NDDCm9jZ59hhT7HQA7o7DsjjjxZmjzdHpDBtE` | `G6qqhy358WzBfHAsUnnj3puPfUC6i7Ev3QaVBaaLMqoj` | 5,917,205.320002 | 0.67% | StakePoint |
+| 14 | `C6ZCS4uRcBiGnGUEHNb6q4qKbJC9fKTEZKTmVehAqQKm` | `iwYecboj4ndmXFJesGX5ojcPyxH8X9exX4eJSoHgoAo` | 6,416,670.333326 | 0.73% | Jupiter Lock |
+| 15 | `Fxot2Q3NDDCm9jZ59hhT7HQA7o7DsjjjxZmjzdHpDBtE` | `G6qqhy358WzBfHAsUnnj3puPfUC6i7Ev3QaVBaaLMqoj` | 5,948,045.920002 | 0.67% | StakePoint |
 | 16 | `5PVsW1G398TS7UhX28qpG8Mdvua4DBY5F46B4SDncXtW` | `83WKDEjBzQtZDLWYHXJfhfh5QxgU4FfMwDGY8ojc6hBq` | 5,833,337.5 | 0.66% | Jupiter Lock |
-| 17 | `Fc3TfESvcEmNt9T9bYwj9KUuVwn3yqP842ctaJNMe23s` | `9jSRcv5D6NKYRVoVu8vT9vKLNwcJXneVwsHw2R1nkXHf` | 5,462,595.939561 | 0.62% | — |
-| 18 | `6Sb1p5YV5XnYP3or1vAZSw66W5f8xSqGeUDnFihSx2ny` | `tTvpTo2EkdupVkUq9DF476MHHWce9J6WH11ojK8AKQQ` | 5,304,180.146695 | 0.60% | — |
-| 19 | `45xxmToxGLYT2hpLnjaMqK8QLMnc3c7VdPTfQeiaSV4D` | `4mEe3AnkBJ4w8WCrwd1DK1APrSt5NMUuQDDZ3J9HVpyr` | 5,000,004.16666 | 0.57% | Jupiter Lock |
-| 20 | `3g6h9h64nEuVdafNA5xZcDNg6zJyPKG26pGSC7SSy7M7` | `9qZCyEWdmZhyC8S4UJEUnjGDbw8tkZ6rmFf3BGzHmZr3` | 4,166,670.83333 | 0.47% | Jupiter Lock |
+| 17 | `6Sb1p5YV5XnYP3or1vAZSw66W5f8xSqGeUDnFihSx2ny` | `tTvpTo2EkdupVkUq9DF476MHHWce9J6WH11ojK8AKQQ` | 5,304,180.146695 | 0.60% | — |
+| 18 | `45xxmToxGLYT2hpLnjaMqK8QLMnc3c7VdPTfQeiaSV4D` | `4mEe3AnkBJ4w8WCrwd1DK1APrSt5NMUuQDDZ3J9HVpyr` | 5,000,004.16666 | 0.57% | Jupiter Lock |
+| 19 | `3g6h9h64nEuVdafNA5xZcDNg6zJyPKG26pGSC7SSy7M7` | `9qZCyEWdmZhyC8S4UJEUnjGDbw8tkZ6rmFf3BGzHmZr3` | 4,166,670.83333 | 0.47% | Jupiter Lock |
+| 20 | `ERvk6AMP99K2P83X1vfUz7PbRodYwhMbcHpu9Ue1cEVh` | `74LSwKGqSVFkuCkbEgbmQrGd6BJDfBVPkBCAiL9AUS9p` | 3,474,626.913893 | 0.39% | — |
 
 ## Check the source
 

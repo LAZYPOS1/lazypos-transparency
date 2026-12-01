@@ -8,10 +8,10 @@
     "original_supply_raw": "1000000000000000"
   },
   "updated_at": {
-    "date_utc": "2026-11-29",
-    "utc": "2026-11-29 21:34 UTC",
-    "us_central": "2026-11-29 15:34 CST",
-    "unix": 1795988062
+    "date_utc": "2026-12-01",
+    "utc": "2026-12-01 04:28 UTC",
+    "us_central": "2026-11-30 22:28 CST",
+    "unix": 1796099316
   },
   "rpc_endpoints": [
     "https://api.mainnet-beta.solana.com",
@@ -20,7 +20,7 @@
   "supply": {
     "raw": "882972397693392",
     "ui": "882972397.693392",
-    "slot": 475511307
+    "slot": 476031082
   },
   "burned": {
     "raw": "117027602306608",
@@ -29,9 +29,9 @@
     "definition": "original supply minus current getTokenSupply. Not a holder balance and not a Jupiter escrow."
   },
   "jupiter_lock": {
-    "locked_raw": "495488040916432",
-    "locked_ui": "495488040.916432",
-    "percent_of_supply": "56.12",
+    "locked_raw": "495196374083099",
+    "locked_ui": "495196374.083099",
+    "percent_of_supply": "56.08",
     "escrow_count_with_balance": 14,
     "zero_balance_escrow_count": 2,
     "vesting_accounts_scanned": 16,
@@ -443,11 +443,11 @@
         "token_accounts": [
           {
             "address": "C6ZCS4uRcBiGnGUEHNb6q4qKbJC9fKTEZKTmVehAqQKm",
-            "amount_raw": "6708337166659",
-            "amount": "6708337.166659"
+            "amount_raw": "6416670333326",
+            "amount": "6416670.333326"
           }
         ],
-        "amount_raw": "6708337166659",
+        "amount_raw": "6416670333326",
         "schedule_decoded": true,
         "recipient": "74LSwKGqSVFkuCkbEgbmQrGd6BJDfBVPkBCAiL9AUS9p",
         "creator": "74LSwKGqSVFkuCkbEgbmQrGd6BJDfBVPkBCAiL9AUS9p",
@@ -462,18 +462,18 @@
           "amount_per_period_raw": "291666833333",
           "amount_per_period": "291666.833333",
           "number_of_periods": 24,
-          "total_claimed_amount_raw": "291666833333",
-          "total_claimed_amount": "291666.833333",
+          "total_claimed_amount_raw": "583333666666",
+          "total_claimed_amount": "583333.666666",
           "cancelled_at": 0,
           "rule": "Before cliff_time, unlocked is 0. After that, unlocked = cliff_unlock_amount + amount_per_period * min(number_of_periods, floor((now - cliff_time) / frequency)). Full unlock is at cliff_time + frequency * number_of_periods.",
-          "unlocked_amount_raw": "291666833333",
-          "unlocked_amount": "291666.833333",
-          "periods_elapsed": 1,
+          "unlocked_amount_raw": "583333666666",
+          "unlocked_amount": "583333.666666",
+          "periods_elapsed": 2,
           "fully_unlocked_utc": "2028-09-29 08:30 UTC",
-          "next_unlock_utc": "2026-11-30 04:30 UTC"
+          "next_unlock_utc": "2026-12-30 14:30 UTC"
         },
-        "schedule_text": "Cliff 2026-09-30 08:30 UTC unlocks 0; then 291,666.833333 every 2,628,000 seconds (365/12 days) for 24 periods; fully unlocks 2028-09-29 08:30 UTC; next unlock 2026-11-30 04:30 UTC; claimed 291,666.833333",
-        "percent_of_supply": "0.76"
+        "schedule_text": "Cliff 2026-09-30 08:30 UTC unlocks 0; then 291,666.833333 every 2,628,000 seconds (365/12 days) for 24 periods; fully unlocks 2028-09-29 08:30 UTC; next unlock 2026-12-30 14:30 UTC; claimed 583,333.666666",
+        "percent_of_supply": "0.73"
       },
       {
         "escrow": "83WKDEjBzQtZDLWYHXJfhfh5QxgU4FfMwDGY8ojc6hBq",
@@ -671,9 +671,9 @@
     ]
   },
   "circulating_estimate": {
-    "raw": "387484356776960",
-    "ui": "387484356.77696",
-    "percent_of_supply": "43.88",
+    "raw": "387776023610293",
+    "ui": "387776023.610293",
+    "percent_of_supply": "43.92",
     "definition": "current supply minus Jupiter Lock token-account balances. Estimate: staking pools are not separately identified, and liquidity-pool tokens are not subtracted."
   },
   "holders_top20": [
@@ -682,9 +682,9 @@
       "token_account": "CqB9eSKWoLszxYQVihafRggeJmEq96TqdiGwb9Xg1H6n",
       "owner": "7Z82HCGMkKh1z9aXEduPTnZc42aRV3R3ruCxeh1XZgqn",
       "owner_program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
-      "amount_raw": "265474019412255",
-      "amount": "265474019.412255",
-      "percent_of_supply": "30.07",
+      "amount_raw": "268409546096040",
+      "amount": "268409546.09604",
+      "percent_of_supply": "30.40",
       "label": "Liquidity pool (PumpSwap)"
     },
     {
@@ -812,9 +812,9 @@
       "token_account": "C6ZCS4uRcBiGnGUEHNb6q4qKbJC9fKTEZKTmVehAqQKm",
       "owner": "iwYecboj4ndmXFJesGX5ojcPyxH8X9exX4eJSoHgoAo",
       "owner_program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
-      "amount_raw": "6708337166659",
-      "amount": "6708337.166659",
-      "percent_of_supply": "0.76",
+      "amount_raw": "6416670333326",
+      "amount": "6416670.333326",
+      "percent_of_supply": "0.73",
       "label": "Jupiter Lock"
     },
     {
@@ -822,8 +822,8 @@
       "token_account": "Fxot2Q3NDDCm9jZ59hhT7HQA7o7DsjjjxZmjzdHpDBtE",
       "owner": "G6qqhy358WzBfHAsUnnj3puPfUC6i7Ev3QaVBaaLMqoj",
       "owner_program": "gLHaGJsZ6G7AXZxoDL9EsSWkRbKAWhFHi73gVfNXuzK",
-      "amount_raw": "5917205320002",
-      "amount": "5917205.320002",
+      "amount_raw": "5948045920002",
+      "amount": "5948045.920002",
       "percent_of_supply": "0.67",
       "label": "StakePoint"
     },
@@ -839,16 +839,6 @@
     },
     {
       "rank": 17,
-      "token_account": "Fc3TfESvcEmNt9T9bYwj9KUuVwn3yqP842ctaJNMe23s",
-      "owner": "9jSRcv5D6NKYRVoVu8vT9vKLNwcJXneVwsHw2R1nkXHf",
-      "owner_program": "11111111111111111111111111111111",
-      "amount_raw": "5462595939561",
-      "amount": "5462595.939561",
-      "percent_of_supply": "0.62",
-      "label": null
-    },
-    {
-      "rank": 18,
       "token_account": "6Sb1p5YV5XnYP3or1vAZSw66W5f8xSqGeUDnFihSx2ny",
       "owner": "tTvpTo2EkdupVkUq9DF476MHHWce9J6WH11ojK8AKQQ",
       "owner_program": "11111111111111111111111111111111",
@@ -858,7 +848,7 @@
       "label": null
     },
     {
-      "rank": 19,
+      "rank": 18,
       "token_account": "45xxmToxGLYT2hpLnjaMqK8QLMnc3c7VdPTfQeiaSV4D",
       "owner": "4mEe3AnkBJ4w8WCrwd1DK1APrSt5NMUuQDDZ3J9HVpyr",
       "owner_program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
@@ -868,7 +858,7 @@
       "label": "Jupiter Lock"
     },
     {
-      "rank": 20,
+      "rank": 19,
       "token_account": "3g6h9h64nEuVdafNA5xZcDNg6zJyPKG26pGSC7SSy7M7",
       "owner": "9qZCyEWdmZhyC8S4UJEUnjGDbw8tkZ6rmFf3BGzHmZr3",
       "owner_program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
@@ -876,6 +866,16 @@
       "amount": "4166670.83333",
       "percent_of_supply": "0.47",
       "label": "Jupiter Lock"
+    },
+    {
+      "rank": 20,
+      "token_account": "ERvk6AMP99K2P83X1vfUz7PbRodYwhMbcHpu9Ue1cEVh",
+      "owner": "74LSwKGqSVFkuCkbEgbmQrGd6BJDfBVPkBCAiL9AUS9p",
+      "owner_program": "11111111111111111111111111111111",
+      "amount_raw": "3474626913893",
+      "amount": "3474626.913893",
+      "percent_of_supply": "0.39",
+      "label": null
     }
   ],
   "holders_source": "Largest token accounts were taken from a full getProgramAccounts scan of this mint, sorted by balance, because getTokenLargestAccounts was rate limited on the public RPC.",
