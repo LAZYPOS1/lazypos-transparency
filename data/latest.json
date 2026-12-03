@@ -8,10 +8,10 @@
     "original_supply_raw": "1000000000000000"
   },
   "updated_at": {
-    "date_utc": "2026-12-02",
-    "utc": "2026-12-02 12:16 UTC",
-    "us_central": "2026-12-02 06:16 CST",
-    "unix": 1796213782
+    "date_utc": "2026-12-03",
+    "utc": "2026-12-03 16:19 UTC",
+    "us_central": "2026-12-03 10:19 CST",
+    "unix": 1796314773
   },
   "rpc_endpoints": [
     "https://api.mainnet-beta.solana.com",
@@ -20,7 +20,7 @@
   "supply": {
     "raw": "882972397693392",
     "ui": "882972397.693392",
-    "slot": 476565173
+    "slot": 477035505
   },
   "burned": {
     "raw": "117027602306608",
@@ -682,9 +682,9 @@
       "token_account": "CqB9eSKWoLszxYQVihafRggeJmEq96TqdiGwb9Xg1H6n",
       "owner": "7Z82HCGMkKh1z9aXEduPTnZc42aRV3R3ruCxeh1XZgqn",
       "owner_program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
-      "amount_raw": "269167873607908",
-      "amount": "269167873.607908",
-      "percent_of_supply": "30.48",
+      "amount_raw": "269214466177097",
+      "amount": "269214466.177097",
+      "percent_of_supply": "30.49",
       "label": "Liquidity pool (PumpSwap)"
     },
     {
@@ -819,6 +819,16 @@
     },
     {
       "rank": 15,
+      "token_account": "ERvk6AMP99K2P83X1vfUz7PbRodYwhMbcHpu9Ue1cEVh",
+      "owner": "74LSwKGqSVFkuCkbEgbmQrGd6BJDfBVPkBCAiL9AUS9p",
+      "owner_program": "11111111111111111111111111111111",
+      "amount_raw": "5988370058707",
+      "amount": "5988370.058707",
+      "percent_of_supply": "0.68",
+      "label": null
+    },
+    {
+      "rank": 16,
       "token_account": "Fxot2Q3NDDCm9jZ59hhT7HQA7o7DsjjjxZmjzdHpDBtE",
       "owner": "G6qqhy358WzBfHAsUnnj3puPfUC6i7Ev3QaVBaaLMqoj",
       "owner_program": "gLHaGJsZ6G7AXZxoDL9EsSWkRbKAWhFHi73gVfNXuzK",
@@ -828,7 +838,7 @@
       "label": "StakePoint"
     },
     {
-      "rank": 16,
+      "rank": 17,
       "token_account": "5PVsW1G398TS7UhX28qpG8Mdvua4DBY5F46B4SDncXtW",
       "owner": "83WKDEjBzQtZDLWYHXJfhfh5QxgU4FfMwDGY8ojc6hBq",
       "owner_program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
@@ -838,7 +848,7 @@
       "label": "Jupiter Lock"
     },
     {
-      "rank": 17,
+      "rank": 18,
       "token_account": "6Sb1p5YV5XnYP3or1vAZSw66W5f8xSqGeUDnFihSx2ny",
       "owner": "tTvpTo2EkdupVkUq9DF476MHHWce9J6WH11ojK8AKQQ",
       "owner_program": "11111111111111111111111111111111",
@@ -848,7 +858,7 @@
       "label": null
     },
     {
-      "rank": 18,
+      "rank": 19,
       "token_account": "45xxmToxGLYT2hpLnjaMqK8QLMnc3c7VdPTfQeiaSV4D",
       "owner": "4mEe3AnkBJ4w8WCrwd1DK1APrSt5NMUuQDDZ3J9HVpyr",
       "owner_program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
@@ -858,7 +868,7 @@
       "label": "Jupiter Lock"
     },
     {
-      "rank": 19,
+      "rank": 20,
       "token_account": "3g6h9h64nEuVdafNA5xZcDNg6zJyPKG26pGSC7SSy7M7",
       "owner": "9qZCyEWdmZhyC8S4UJEUnjGDbw8tkZ6rmFf3BGzHmZr3",
       "owner_program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
@@ -866,16 +876,6 @@
       "amount": "4166670.83333",
       "percent_of_supply": "0.47",
       "label": "Jupiter Lock"
-    },
-    {
-      "rank": 20,
-      "token_account": "ERvk6AMP99K2P83X1vfUz7PbRodYwhMbcHpu9Ue1cEVh",
-      "owner": "74LSwKGqSVFkuCkbEgbmQrGd6BJDfBVPkBCAiL9AUS9p",
-      "owner_program": "11111111111111111111111111111111",
-      "amount_raw": "3474626913893",
-      "amount": "3474626.913893",
-      "percent_of_supply": "0.39",
-      "label": null
     }
   ],
   "holders_source": "Largest token accounts were taken from a full getProgramAccounts scan of this mint, sorted by balance, because getTokenLargestAccounts was rate limited on the public RPC.",
