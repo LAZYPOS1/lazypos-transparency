@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build the LAZYPOS on-chain transparency report from public Solana RPC data.
 
-Reads supply, Jupiter Lock escrows, and the largest token accounts, then writes
-data/latest.json, appends data/history.csv, and regenerates README.md.
+Reads supply, the incinerator associated-token balance, Jupiter Lock escrows,
+and the largest token accounts, then writes data/latest.json, appends
+data/history.csv, and regenerates README.md.
 
 Uses only the public endpoints below. No API key and no secret belongs here.
 """
@@ -10,6 +11,7 @@ Uses only the public endpoints below. No API key and no secret belongs here.
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import time
 import base64
@@ -25,8 +27,23 @@ MINT = "2pVmu5B3QAX7GdfDkq84dpbewGag1hZoEyYZcHFYpump"
 ORIGINAL_SUPPLY_WHOLE = 1_000_000_000
 LOCK_PROGRAM = "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn"
 TOKEN_PROGRAM = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+ASSOCIATED_TOKEN_PROGRAM = "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+# Classic SPL associated token account of the incinerator for this mint.
+# Nobody can sign for that address. The balance is still inside getTokenSupply.
+INCINERATOR = "1nc1nerator11111111111111111111111111111111"
+INCINERATOR_ATA = "2iNpTbuGPxyiTbHKn3jj6GJtk75k3acB3BfiAERP9EMh"
+INCINERATOR_DEFINITION = (
+    "LAZYPOS sent to the Solana incinerator address; no one holds its key, "
+    "so these can never move. Still included in total supply because they "
+    "were not burned via the token program."
+)
 # Reference escrow the report checks so a bad program id cannot publish quietly.
 KNOWN_ESCROW = "51EH7rNnbU5ZRvcCNNDuk16kevwbQE22uV9AZsRan7om"
+
+# ed25519 field, used only to reject program addresses that land on the curve.
+_ED_P = 2**255 - 19
+_ED_D = (-121665 * pow(121666, _ED_P - 2, _ED_P)) % _ED_P
+_ED_SQRT_M1 = pow(2, (_ED_P - 1) // 4, _ED_P)
 
 RPC_URLS = (
     "https://api.mainnet-beta.solana.com",
@@ -125,6 +142,66 @@ def pubkey_bytes(text: str) -> bytes:
     return raw
 
 
+def _point_on_curve(data: bytes) -> bool:
+    """True when 32 bytes are a canonical ed25519 point. Solana rejects those as PDAs."""
+    if len(data) != 32:
+        return False
+    y = int.from_bytes(data, "little")
+    sign = y >> 255
+    y &= (1 << 255) - 1
+    if y >= _ED_P:
+        return False
+    y2 = (y * y) % _ED_P
+    numerator = (y2 - 1) % _ED_P
+    denominator = (_ED_D * y2 + 1) % _ED_P
+    x2 = numerator * pow(denominator, _ED_P - 2, _ED_P) % _ED_P
+    if x2 == 0:
+        return sign == 0
+    x = pow(x2, (_ED_P + 3) // 8, _ED_P)
+    if (x * x - x2) % _ED_P != 0:
+        x = (x * _ED_SQRT_M1) % _ED_P
+    if (x * x - x2) % _ED_P != 0:
+        return False
+    if (x & 1) != sign:
+        x = _ED_P - x
+    return True
+
+
+def _create_program_address(seeds: list[bytes], program_id: str) -> bytes | None:
+    raw = hashlib.sha256(
+        b"".join(seeds) + pubkey_bytes(program_id) + b"ProgramDerivedAddress"
+    ).digest()
+    if _point_on_curve(raw):
+        return None
+    return raw
+
+
+def find_program_address(seeds: list[bytes], program_id: str) -> str:
+    for bump in range(255, -1, -1):
+        address = _create_program_address([*seeds, bytes([bump])], program_id)
+        if address is not None:
+            return b58encode(address)
+    raise RpcError("No program address for these seeds")
+
+
+def associated_token_address(owner: str, mint: str, token_program: str) -> str:
+    """Classic SPL associated token account: seeds are owner, token program, mint."""
+    return find_program_address(
+        [pubkey_bytes(owner), pubkey_bytes(token_program), pubkey_bytes(mint)],
+        ASSOCIATED_TOKEN_PROGRAM,
+    )
+
+
+def is_missing_token_account(message: str) -> bool:
+    lowered = message.lower()
+    compact = lowered.replace(" ", "")
+    return (
+        "could not find account" in lowered
+        or "account not found" in lowered
+        or "accountnotfound" in compact
+    )
+
+
 def self_check() -> None:
     system = "1" * 32
     if b58encode(b"\x00" * 32) != system or pubkey_bytes(system) != b"\x00" * 32:
@@ -134,8 +211,19 @@ def self_check() -> None:
         raise RpcError("base58 self-check failed for the token program")
     if b58encode(pubkey_bytes(MINT)) != MINT:
         raise RpcError("base58 self-check failed for the LAZYPOS mint")
+    if b58encode(pubkey_bytes(INCINERATOR)) != INCINERATOR:
+        raise RpcError("base58 self-check failed for the incinerator address")
     if len(VESTING_DISC) != 8 or len(ROOT_DISC) != 8:
         raise RpcError("account discriminator length is not 8")
+    derived = associated_token_address(INCINERATOR, MINT, TOKEN_PROGRAM)
+    if derived != INCINERATOR_ATA:
+        raise RpcError(
+            f"Incinerator associated token account derived as {derived}, expected {INCINERATOR_ATA}"
+        )
+    if not is_missing_token_account("Invalid param: could not find account"):
+        raise RpcError("missing token-account detection failed")
+    if is_missing_token_account("rate limit") or is_missing_token_account("not a Token account"):
+        raise RpcError("missing token-account detection is too broad")
 
 
 def ui_str(raw: int, decimals: int) -> str:
@@ -282,6 +370,32 @@ def get_account(rpc: RpcClient, pubkey: str) -> dict | None:
         [pubkey, {"encoding": "base64", "commitment": "finalized"}],
     )
     return result["value"]
+
+
+def token_account_balance(rpc: RpcClient, address: str, decimals: int) -> int:
+    """getTokenAccountBalance for one account. A missing account is zero.
+
+    RpcClient.call already walks the public endpoint list and retries rate limits.
+    """
+    try:
+        result = rpc.call(
+            "getTokenAccountBalance",
+            [address, {"commitment": "finalized"}],
+        )
+    except RpcError as exc:
+        if is_missing_token_account(str(exc)):
+            return 0
+        raise
+    value = result["value"]
+    amount = int(value["amount"])
+    found_decimals = int(value["decimals"])
+    if found_decimals != decimals:
+        raise RpcError(
+            f"Token account {address} has {found_decimals} decimals; mint has {decimals}"
+        )
+    if amount < 0:
+        raise RpcError(f"Token account {address} balance is negative")
+    return amount
 
 
 def u64_at(raw: bytes, offset: int) -> int:
@@ -676,7 +790,9 @@ def holder_rows(
         amount = int(item["amount"])
         program_id = owner_program.get(owner) if owner else None
         label = None
-        if owner and (owner in escrow_ids or program_id == LOCK_PROGRAM):
+        if owner == INCINERATOR or item["address"] == INCINERATOR_ATA:
+            label = "Incinerator"
+        elif owner and (owner in escrow_ids or program_id == LOCK_PROGRAM):
             label = "Jupiter Lock"
         elif program_id and program_id in LIQUIDITY_PROGRAMS and executable_program(program_id):
             label = f"Liquidity pool ({LIQUIDITY_PROGRAMS[program_id]})"
@@ -704,6 +820,8 @@ def build_readme(report: dict) -> str:
     supply = int(report["supply"]["raw"])
     burned = int(report["burned"]["raw"])
     locked = int(report["jupiter_lock"]["locked_raw"])
+    incinerator = int(report["incinerator"]["raw"])
+    incinerator_account = report["incinerator"]["token_account"]
     circulating = int(report["circulating_estimate"]["raw"])
     original = int(report["token"]["original_supply_raw"])
     updated = report["updated_at"]
@@ -759,9 +877,10 @@ Last updated: {updated['utc']} and {updated['us_central']} (US Central). Supply 
 {metric_row("Current supply", supply, "100% of current supply")}
 {metric_row("Burned", burned, report['burned']['percent_of_original'] + "% of original 1,000,000,000")}
 {metric_row("Jupiter locked", locked, report['jupiter_lock']['percent_of_supply'] + "% of current supply")}
+{metric_row(f"[Sent to burn address (incinerator)](https://solscan.io/account/{incinerator_account})", incinerator, report['incinerator']['percent_of_supply'] + "% of current supply")}
 {metric_row("Circulating estimate", circulating, report['circulating_estimate']['percent_of_supply'] + "% of current supply")}
 
-Burned tokens are already removed from current supply (original supply minus `getTokenSupply`). Jupiter-locked tokens are still inside current supply. Circulating estimate = current supply − Jupiter locked. This is an estimate. Staking pools are not separately identified yet, so staked tokens are still included. Liquidity-pool balances are still included too.
+Burned tokens are already removed from current supply (original supply minus `getTokenSupply`). Jupiter-locked tokens are still inside current supply. Tokens sent to the incinerator are still inside current supply too: no one holds the key for `{INCINERATOR}`, so the {ui_commas(incinerator, decimals)} in token account [`{incinerator_account}`](https://solscan.io/account/{incinerator_account}) can never move, but they were not burned via the token program and are not part of Burned. Circulating estimate = current supply − Jupiter locked − incinerator. This is an estimate. Staking pools are not separately identified yet, so staked tokens are still included. Liquidity-pool balances are still included too.
 
 Original supply used for the burn figure: {ui_commas(original, decimals)} tokens. On-chain decimals: {decimals}.
 
@@ -777,7 +896,7 @@ Unlock times are shown only when the escrow account matches the Jupiter Lock ves
 
 ## Top 20 holders
 
-{report["holders_source"]} The owner is read from each token account. Percent is of current supply. A Jupiter Lock label means that owner is one of the escrows above. A StakePoint label means the owner account is owned by the StakePoint program. Those balances are not split into staking versus locks here, and they are not removed from the circulating estimate.
+{report["holders_source"]} The owner is read from each token account. Percent is of current supply. A Jupiter Lock label means that owner is one of the escrows above. A StakePoint label means the owner account is owned by the StakePoint program. Those balances are not split into staking versus locks here, and they are not removed from the circulating estimate. An Incinerator label means that owner is the Solana incinerator address. That balance is subtracted in the circulating estimate and is not part of Burned.
 
 {chr(10).join(holder_lines)}
 
@@ -785,11 +904,12 @@ Unlock times are shown only when the escrow account matches the Jupiter Lock ves
 
 - [RugCheck]({RUGCHECK_URL})
 - [Solscan mint]({SOLSCAN_URL})
+- [Sent to burn address (incinerator)](https://solscan.io/account/{incinerator_account})
 - [Latest JSON](data/latest.json)
 - [Daily history](data/history.csv)
 - [Update script](scripts/update_transparency.py)
 
-History columns: date (UTC), supply, burned, locked, circulating estimate.
+History columns: date (UTC), supply, burned, locked, circulating estimate. Circulating estimate is current supply minus Jupiter locked minus the incinerator balance. Rows dated before 2026-12-07 subtract Jupiter locked only.
 
 GitHub Actions runs [the update workflow](.github/workflows/update.yml) every day at 14:00 UTC and on manual dispatch. It reads the public Solana RPC endpoints `https://api.mainnet-beta.solana.com` and `https://solana-rpc.publicnode.com`. There is no API key.
 
@@ -856,6 +976,17 @@ def main() -> None:
     if not mint_account:
         raise RpcError("Mint account was not found")
     token_program = mint_account["owner"]
+    if token_program != TOKEN_PROGRAM:
+        raise RpcError(
+            f"Mint is owned by {token_program}, not the classic SPL token program. "
+            "Refusing to derive the incinerator associated token account."
+        )
+    incinerator_ata = associated_token_address(INCINERATOR, MINT, token_program)
+    if incinerator_ata != INCINERATOR_ATA:
+        raise RpcError(
+            f"Derived incinerator token account {incinerator_ata} does not match {INCINERATOR_ATA}"
+        )
+    incinerator_raw = token_account_balance(rpc, incinerator_ata, decimals)
 
     escrows, scan_meta = collect_escrows(rpc, now_ts, decimals)
     verification = verify_program_and_known_escrow(rpc, {item["escrow"] for item in escrows})
@@ -865,7 +996,9 @@ def main() -> None:
     positive = [item for item in escrows if item["amount_raw"] > 0]
     zero = [item for item in escrows if item["amount_raw"] <= 0]
     locked_raw = sum(item["amount_raw"] for item in positive)
-    circulating_raw = supply_raw - locked_raw
+    if locked_raw + incinerator_raw > supply_raw:
+        raise RpcError("Jupiter Lock plus incinerator exceeds current supply. Refusing to publish.")
+    circulating_raw = supply_raw - locked_raw - incinerator_raw
 
     for item in escrows:
         item["percent_of_supply"] = percent_str(item["amount_raw"], supply_raw)
@@ -911,7 +1044,10 @@ def main() -> None:
             "raw": str(burned_raw),
             "ui": ui_str(burned_raw, decimals),
             "percent_of_original": percent_str(burned_raw, original_raw),
-            "definition": "original supply minus current getTokenSupply. Not a holder balance and not a Jupiter escrow.",
+            "definition": (
+                "original supply minus current getTokenSupply. Not a holder balance, "
+                "not a Jupiter escrow, and not the incinerator balance."
+            ),
         },
         "jupiter_lock": {
             "locked_raw": str(locked_raw),
@@ -925,12 +1061,20 @@ def main() -> None:
             "verification": verification,
             "escrows": ordered,
         },
+        "incinerator": {
+            "raw": str(incinerator_raw),
+            "ui": ui_str(incinerator_raw, decimals),
+            "address": INCINERATOR,
+            "token_account": incinerator_ata,
+            "percent_of_supply": percent_str(incinerator_raw, supply_raw),
+            "definition": INCINERATOR_DEFINITION,
+        },
         "circulating_estimate": {
             "raw": str(circulating_raw),
             "ui": ui_str(circulating_raw, decimals),
             "percent_of_supply": percent_str(circulating_raw, supply_raw),
             "definition": (
-                "current supply minus Jupiter Lock token-account balances. "
+                "current supply minus Jupiter Lock token-account balances minus the incinerator balance. "
                 "Estimate: staking pools are not separately identified, and liquidity-pool tokens are not subtracted."
             ),
         },
@@ -945,6 +1089,7 @@ def main() -> None:
     print("supply", ui_str(supply_raw, decimals), flush=True)
     print("burned", ui_str(burned_raw, decimals), percent_str(burned_raw, original_raw) + "%", flush=True)
     print("locked", ui_str(locked_raw, decimals), "escrows_with_balance", len(positive), flush=True)
+    print("incinerator", ui_str(incinerator_raw, decimals), incinerator_ata, flush=True)
     print("circulating_est", ui_str(circulating_raw, decimals), flush=True)
     print(
         "schedules_decoded",
