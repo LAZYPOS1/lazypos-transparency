@@ -8,10 +8,10 @@
     "original_supply_raw": "1000000000000000"
   },
   "updated_at": {
-    "date_utc": "2026-12-06",
-    "utc": "2026-12-06 21:37 UTC",
-    "us_central": "2026-12-06 15:37 CST",
-    "unix": 1796593070
+    "date_utc": "2026-12-07",
+    "utc": "2026-12-07 01:55 UTC",
+    "us_central": "2026-12-06 19:55 CST",
+    "unix": 1796608518
   },
   "rpc_endpoints": [
     "https://api.mainnet-beta.solana.com",
@@ -20,18 +20,18 @@
   "supply": {
     "raw": "882972397693392",
     "ui": "882972397.693392",
-    "slot": 478336049
+    "slot": 478408525
   },
   "burned": {
     "raw": "117027602306608",
     "ui": "117027602.306608",
     "percent_of_original": "11.70",
-    "definition": "original supply minus current getTokenSupply. Not a holder balance and not a Jupiter escrow."
+    "definition": "original supply minus current getTokenSupply. Not a holder balance, not a Jupiter escrow, and not the incinerator balance."
   },
   "jupiter_lock": {
-    "locked_raw": "494640818527544",
-    "locked_ui": "494640818.527544",
-    "percent_of_supply": "56.02",
+    "locked_raw": "494484654124805",
+    "locked_ui": "494484654.124805",
+    "percent_of_supply": "56.00",
     "escrow_count_with_balance": 14,
     "zero_balance_escrow_count": 2,
     "vesting_accounts_scanned": 16,
@@ -131,11 +131,11 @@
         "token_accounts": [
           {
             "address": "8pmngsdWyttyJPXoxTPLo4UYN9WgWHEYyouRgGNRAXvg",
-            "amount_raw": "56063020583301",
-            "amount": "56063020.583301"
+            "amount_raw": "55906856180562",
+            "amount": "55906856.180562"
           }
         ],
-        "amount_raw": "56063020583301",
+        "amount_raw": "55906856180562",
         "schedule_decoded": true,
         "recipient": "74LSwKGqSVFkuCkbEgbmQrGd6BJDfBVPkBCAiL9AUS9p",
         "creator": "74LSwKGqSVFkuCkbEgbmQrGd6BJDfBVPkBCAiL9AUS9p",
@@ -150,8 +150,8 @@
           "amount_per_period_raw": "156164402739",
           "amount_per_period": "156164.402739",
           "number_of_periods": 365,
-          "total_claimed_amount_raw": "936986416434",
-          "total_claimed_amount": "936986.416434",
+          "total_claimed_amount_raw": "1093150819173",
+          "total_claimed_amount": "1093150.819173",
           "cancelled_at": 0,
           "rule": "Before cliff_time, unlocked is 0. After that, unlocked = cliff_unlock_amount + amount_per_period * min(number_of_periods, floor((now - cliff_time) / frequency)). Full unlock is at cliff_time + frequency * number_of_periods.",
           "unlocked_amount_raw": "1093150819173",
@@ -160,8 +160,8 @@
           "fully_unlocked_utc": "2033-10-15 18:40 UTC",
           "next_unlock_utc": "2026-12-12 18:40 UTC"
         },
-        "schedule_text": "Cliff 2026-10-17 18:40 UTC unlocks 0; then 156,164.402739 every 7 days for 365 periods; fully unlocks 2033-10-15 18:40 UTC; next unlock 2026-12-12 18:40 UTC; claimed 936,986.416434",
-        "percent_of_supply": "6.35"
+        "schedule_text": "Cliff 2026-10-17 18:40 UTC unlocks 0; then 156,164.402739 every 7 days for 365 periods; fully unlocks 2033-10-15 18:40 UTC; next unlock 2026-12-12 18:40 UTC; claimed 1,093,150.819173",
+        "percent_of_supply": "6.33"
       },
       {
         "escrow": "51EH7rNnbU5ZRvcCNNDuk16kevwbQE22uV9AZsRan7om",
@@ -669,11 +669,19 @@
       }
     ]
   },
+  "incinerator": {
+    "raw": "1020000000000",
+    "ui": "1020000",
+    "address": "1nc1nerator11111111111111111111111111111111",
+    "token_account": "2iNpTbuGPxyiTbHKn3jj6GJtk75k3acB3BfiAERP9EMh",
+    "percent_of_supply": "0.12",
+    "definition": "LAZYPOS sent to the Solana incinerator address; no one holds its key, so these can never move. Still included in total supply because they were not burned via the token program."
+  },
   "circulating_estimate": {
-    "raw": "388331579165848",
-    "ui": "388331579.165848",
-    "percent_of_supply": "43.98",
-    "definition": "current supply minus Jupiter Lock token-account balances. Estimate: staking pools are not separately identified, and liquidity-pool tokens are not subtracted."
+    "raw": "387467743568587",
+    "ui": "387467743.568587",
+    "percent_of_supply": "43.88",
+    "definition": "current supply minus Jupiter Lock token-account balances minus the incinerator balance. Estimate: staking pools are not separately identified, and liquidity-pool tokens are not subtracted."
   },
   "holders_top20": [
     {
@@ -711,9 +719,9 @@
       "token_account": "8pmngsdWyttyJPXoxTPLo4UYN9WgWHEYyouRgGNRAXvg",
       "owner": "Gg2FhWHQwQAkjgGdEsq1JKWpPXVCtHL4FAwXpfe8HMyh",
       "owner_program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
-      "amount_raw": "56063020583301",
-      "amount": "56063020.583301",
-      "percent_of_supply": "6.35",
+      "amount_raw": "55906856180562",
+      "amount": "55906856.180562",
+      "percent_of_supply": "6.33",
       "label": "Jupiter Lock"
     },
     {
@@ -811,9 +819,9 @@
       "token_account": "ERvk6AMP99K2P83X1vfUz7PbRodYwhMbcHpu9Ue1cEVh",
       "owner": "74LSwKGqSVFkuCkbEgbmQrGd6BJDfBVPkBCAiL9AUS9p",
       "owner_program": "11111111111111111111111111111111",
-      "amount_raw": "7942260317855",
-      "amount": "7942260.317855",
-      "percent_of_supply": "0.90",
+      "amount_raw": "8098424720594",
+      "amount": "8098424.720594",
+      "percent_of_supply": "0.92",
       "label": null
     },
     {
