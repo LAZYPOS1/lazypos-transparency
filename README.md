@@ -2,15 +2,15 @@
 
 Figures are read straight from the Solana blockchain and updated daily.
 
-Last updated: 2026-12-12 06:56 UTC and 2026-12-12 00:56 CST (US Central). Supply slot 480512329.
+Last updated: 2026-12-13 05:30 UTC and 2026-12-12 23:30 CST (US Central). Supply slot 480891102.
 
 | Metric | Tokens | Share |
 | --- | ---: | --- |
-| Current supply | 882,972,397.693392 | 100% of current supply |
-| Burned | 117,027,602.306608 | 11.70% of original 1,000,000,000 |
+| Current supply | 882,972,387.693392 | 100% of current supply |
+| Burned | 117,027,612.306608 | 11.70% of original 1,000,000,000 |
 | Jupiter locked | 490,151,320.374805 | 55.51% of current supply |
 | [Sent to burn address (incinerator)](https://solscan.io/account/2iNpTbuGPxyiTbHKn3jj6GJtk75k3acB3BfiAERP9EMh) | 1,020,000 | 0.12% of current supply |
-| Circulating estimate | 391,801,077.318587 | 44.37% of current supply |
+| Circulating estimate | 391,801,067.318587 | 44.37% of current supply |
 
 Burned tokens are already removed from current supply (original supply minus `getTokenSupply`). Jupiter-locked tokens are still inside current supply. Tokens sent to the incinerator are still inside current supply too: no one holds the key for `1nc1nerator11111111111111111111111111111111`, so the 1,020,000 in token account [`2iNpTbuGPxyiTbHKn3jj6GJtk75k3acB3BfiAERP9EMh`](https://solscan.io/account/2iNpTbuGPxyiTbHKn3jj6GJtk75k3acB3BfiAERP9EMh) can never move, but they were not burned via the token program and are not part of Burned. Circulating estimate = current supply − Jupiter locked − incinerator. This is an estimate. Staking pools are not separately identified yet, so staked tokens are still included. Liquidity-pool balances are still included too.
 
@@ -28,7 +28,7 @@ Unlock times are shown only when the escrow account matches the Jupiter Lock ves
 | --- | ---: | ---: | --- |
 | `7upKqUpChoancUwHCEv7RWYnyrjqhq8U44syv1nV42kB` | 130,000,003.99992 | 14.72% | Cliff 2028-11-27 03:30 UTC unlocks 0; then 1,083,333.366666 every 2,628,000 seconds (365/12 days) for 120 periods; fully unlocks 2038-11-25 03:30 UTC; next unlock 2028-12-27 13:30 UTC; claimed 0 |
 | `Fi5k3MW1ycvx3cq2sXA7SxYyUPErjkZMfLNuGgA7fWU1` | 101,000,000 | 11.44% | Cliff 2026-06-18 13:40 UTC unlocks 0; then 50,500,000 every 365 days for 2 periods; fully unlocks 2028-06-17 13:40 UTC; next unlock 2027-06-18 13:40 UTC; claimed 0 |
-| `Gg2FhWHQwQAkjgGdEsq1JKWpPXVCtHL4FAwXpfe8HMyh` | 55,906,856.180562 | 6.33% | Cliff 2026-10-17 18:40 UTC unlocks 0; then 156,164.402739 every 7 days for 365 periods; fully unlocks 2033-10-15 18:40 UTC; next unlock 2026-12-12 18:40 UTC; claimed 1,093,150.819173 |
+| `Gg2FhWHQwQAkjgGdEsq1JKWpPXVCtHL4FAwXpfe8HMyh` | 55,906,856.180562 | 6.33% | Cliff 2026-10-17 18:40 UTC unlocks 0; then 156,164.402739 every 7 days for 365 periods; fully unlocks 2033-10-15 18:40 UTC; next unlock 2026-12-19 18:40 UTC; claimed 1,093,150.819173 |
 | `51EH7rNnbU5ZRvcCNNDuk16kevwbQE22uV9AZsRan7om` | 50,000,000 | 5.66% | Cliff 2025-12-04 17:30 UTC unlocks 0; then 50,000,000 every 365 days for 1 period; fully unlocks 2026-12-04 17:30 UTC; claimed 0 |
 | `2uJKBDNLRVeHX2x5xdEMsBEgjpVP2pSsFLTv3kQ3CyXZ` | 39,583,333.333327 | 4.48% | Cliff 2026-06-26 22:30 UTC unlocks 0; then 2,083,333.333333 every 2,628,000 seconds (365/12 days) for 24 periods; fully unlocks 2028-06-25 22:30 UTC; next unlock 2026-12-26 10:30 UTC; claimed 10,416,666.666665 |
 | `6UTqKpUNe1NxThAfdF1HMXqw8TtLTDzuzrwTwvQNC9zZ` | 24,999,999.999996 | 2.83% | Cliff 2026-05-23 09:30 UTC unlocks 0; then 4,166,666.666666 every 2,628,000 seconds (365/12 days) for 12 periods; fully unlocks 2027-05-23 09:30 UTC; next unlock 2026-12-22 07:30 UTC; claimed 24,999,999.999996 |
@@ -47,7 +47,7 @@ Largest token accounts were taken from a full getProgramAccounts scan of this mi
 
 | # | Token account | Owner | Amount | % of supply | Label |
 | ---: | --- | --- | ---: | ---: | --- |
-| 1 | `CqB9eSKWoLszxYQVihafRggeJmEq96TqdiGwb9Xg1H6n` | `7Z82HCGMkKh1z9aXEduPTnZc42aRV3R3ruCxeh1XZgqn` | 265,757,477.617458 | 30.10% | Liquidity pool (PumpSwap) |
+| 1 | `CqB9eSKWoLszxYQVihafRggeJmEq96TqdiGwb9Xg1H6n` | `7Z82HCGMkKh1z9aXEduPTnZc42aRV3R3ruCxeh1XZgqn` | 265,592,027.328671 | 30.08% | Liquidity pool (PumpSwap) |
 | 2 | `8gMyiQthfzx4t1LyBJHQbZD5469P4CbW3wS4rW28KMrG` | `7upKqUpChoancUwHCEv7RWYnyrjqhq8U44syv1nV42kB` | 130,000,003.99992 | 14.72% | Jupiter Lock |
 | 3 | `4Sk5rB4TBFWvkDWFspbK3JWHwjsyUPiQSrcbcnTLJheD` | `Fi5k3MW1ycvx3cq2sXA7SxYyUPErjkZMfLNuGgA7fWU1` | 101,000,000 | 11.44% | Jupiter Lock |
 | 4 | `8pmngsdWyttyJPXoxTPLo4UYN9WgWHEYyouRgGNRAXvg` | `Gg2FhWHQwQAkjgGdEsq1JKWpPXVCtHL4FAwXpfe8HMyh` | 55,906,856.180562 | 6.33% | Jupiter Lock |
