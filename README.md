@@ -2,7 +2,7 @@
 
 Figures are read straight from the Solana blockchain and updated daily.
 
-Last updated: 2026-12-13 05:30 UTC and 2026-12-12 23:30 CST (US Central). Supply slot 480891102.
+Last updated: 2026-12-14 04:50 UTC and 2026-12-13 22:50 CST (US Central). Supply slot 481282313.
 
 | Metric | Tokens | Share |
 | --- | ---: | --- |
@@ -33,7 +33,7 @@ Unlock times are shown only when the escrow account matches the Jupiter Lock ves
 | `2uJKBDNLRVeHX2x5xdEMsBEgjpVP2pSsFLTv3kQ3CyXZ` | 39,583,333.333327 | 4.48% | Cliff 2026-06-26 22:30 UTC unlocks 0; then 2,083,333.333333 every 2,628,000 seconds (365/12 days) for 24 periods; fully unlocks 2028-06-25 22:30 UTC; next unlock 2026-12-26 10:30 UTC; claimed 10,416,666.666665 |
 | `6UTqKpUNe1NxThAfdF1HMXqw8TtLTDzuzrwTwvQNC9zZ` | 24,999,999.999996 | 2.83% | Cliff 2026-05-23 09:30 UTC unlocks 0; then 4,166,666.666666 every 2,628,000 seconds (365/12 days) for 12 periods; fully unlocks 2027-05-23 09:30 UTC; next unlock 2026-12-22 07:30 UTC; claimed 24,999,999.999996 |
 | `X8ACD4nKbSvurcgZR67yQkdTHjwYy9rwW6qhVGZaqpz` | 22,500,000 | 2.55% | Cliff 2026-06-11 23:19 UTC unlocks 0; then 3,750,000 every 2,628,000 seconds (365/12 days) for 12 periods; fully unlocks 2027-06-11 23:19 UTC; next unlock 2027-01-10 21:19 UTC; claimed 22,500,000 |
-| `F8cfionqBpGYSEdk5KbFBAfazvD2v9YE8ciZYdvCcP1q` | 18,049,999.999962 | 2.04% | Cliff 2026-08-13 20:15 UTC unlocks 0; then 316,666.666666 every 2,628,000 seconds (365/12 days) for 60 periods; fully unlocks 2031-08-12 20:15 UTC; next unlock 2026-12-13 12:15 UTC; claimed 949,999.999998 |
+| `F8cfionqBpGYSEdk5KbFBAfazvD2v9YE8ciZYdvCcP1q` | 18,049,999.999962 | 2.04% | Cliff 2026-08-13 20:15 UTC unlocks 0; then 316,666.666666 every 2,628,000 seconds (365/12 days) for 60 periods; fully unlocks 2031-08-12 20:15 UTC; next unlock 2027-01-12 22:15 UTC; claimed 949,999.999998 |
 | `8CJPhy7xg4FAjeM7FqSBGMg9VeV28ELkbMmoab2i3MN1` | 17,777,777.77776 | 2.01% | Cliff 2026-08-04 05:15 UTC unlocks 0; then 555,555.555555 every 2,628,000 seconds (365/12 days) for 36 periods; fully unlocks 2029-08-03 05:15 UTC; next unlock 2027-01-03 07:15 UTC; claimed 2,222,222.22222 |
 | `6RjCHSkGut6yqyYCq94qhQCCkFSJdw3RWvJ3piMWwMc2` | 9,499,999.999962 | 1.08% | Cliff 2026-08-25 16:35 UTC unlocks 0; then 166,666.666666 every 2,628,000 seconds (365/12 days) for 60 periods; fully unlocks 2031-08-24 16:35 UTC; next unlock 2026-12-25 08:35 UTC; claimed 499,999.999998 |
 | `iwYecboj4ndmXFJesGX5ojcPyxH8X9exX4eJSoHgoAo` | 6,416,670.333326 | 0.73% | Cliff 2026-09-30 08:30 UTC unlocks 0; then 291,666.833333 every 2,628,000 seconds (365/12 days) for 24 periods; fully unlocks 2028-09-29 08:30 UTC; next unlock 2026-12-30 14:30 UTC; claimed 583,333.666666 |
@@ -47,7 +47,7 @@ Largest token accounts were taken from a full getProgramAccounts scan of this mi
 
 | # | Token account | Owner | Amount | % of supply | Label |
 | ---: | --- | --- | ---: | ---: | --- |
-| 1 | `CqB9eSKWoLszxYQVihafRggeJmEq96TqdiGwb9Xg1H6n` | `7Z82HCGMkKh1z9aXEduPTnZc42aRV3R3ruCxeh1XZgqn` | 265,592,027.328671 | 30.08% | Liquidity pool (PumpSwap) |
+| 1 | `CqB9eSKWoLszxYQVihafRggeJmEq96TqdiGwb9Xg1H6n` | `7Z82HCGMkKh1z9aXEduPTnZc42aRV3R3ruCxeh1XZgqn` | 265,454,439.918565 | 30.06% | Liquidity pool (PumpSwap) |
 | 2 | `8gMyiQthfzx4t1LyBJHQbZD5469P4CbW3wS4rW28KMrG` | `7upKqUpChoancUwHCEv7RWYnyrjqhq8U44syv1nV42kB` | 130,000,003.99992 | 14.72% | Jupiter Lock |
 | 3 | `4Sk5rB4TBFWvkDWFspbK3JWHwjsyUPiQSrcbcnTLJheD` | `Fi5k3MW1ycvx3cq2sXA7SxYyUPErjkZMfLNuGgA7fWU1` | 101,000,000 | 11.44% | Jupiter Lock |
 | 4 | `8pmngsdWyttyJPXoxTPLo4UYN9WgWHEYyouRgGNRAXvg` | `Gg2FhWHQwQAkjgGdEsq1JKWpPXVCtHL4FAwXpfe8HMyh` | 55,906,856.180562 | 6.33% | Jupiter Lock |
