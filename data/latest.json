@@ -9,9 +9,9 @@
   },
   "updated_at": {
     "date_utc": "2026-12-16",
-    "utc": "2026-12-16 06:53 UTC",
-    "us_central": "2026-12-16 00:53 CST",
-    "unix": 1797404030
+    "utc": "2026-12-16 22:03 UTC",
+    "us_central": "2026-12-16 16:03 CST",
+    "unix": 1797458619
   },
   "rpc_endpoints": [
     "https://api.mainnet-beta.solana.com",
@@ -20,7 +20,7 @@
   "supply": {
     "raw": "882972387693392",
     "ui": "882972387.693392",
-    "slot": 482112692
+    "slot": 482363618
   },
   "burned": {
     "raw": "117027612306608",
