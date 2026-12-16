@@ -8,10 +8,10 @@
     "original_supply_raw": "1000000000000000"
   },
   "updated_at": {
-    "date_utc": "2026-12-15",
-    "utc": "2026-12-15 11:12 UTC",
-    "us_central": "2026-12-15 05:12 CST",
-    "unix": 1797333125
+    "date_utc": "2026-12-16",
+    "utc": "2026-12-16 06:53 UTC",
+    "us_central": "2026-12-16 00:53 CST",
+    "unix": 1797404030
   },
   "rpc_endpoints": [
     "https://api.mainnet-beta.solana.com",
@@ -20,7 +20,7 @@
   "supply": {
     "raw": "882972387693392",
     "ui": "882972387.693392",
-    "slot": 481786261
+    "slot": 482112692
   },
   "burned": {
     "raw": "117027612306608",
@@ -689,9 +689,9 @@
       "token_account": "CqB9eSKWoLszxYQVihafRggeJmEq96TqdiGwb9Xg1H6n",
       "owner": "7Z82HCGMkKh1z9aXEduPTnZc42aRV3R3ruCxeh1XZgqn",
       "owner_program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
-      "amount_raw": "265987417109396",
-      "amount": "265987417.109396",
-      "percent_of_supply": "30.12",
+      "amount_raw": "265652688754577",
+      "amount": "265652688.754577",
+      "percent_of_supply": "30.09",
       "label": "Liquidity pool (PumpSwap)"
     },
     {
