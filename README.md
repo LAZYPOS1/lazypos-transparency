@@ -2,7 +2,7 @@
 
 Figures are read straight from the Solana blockchain and updated daily.
 
-Last updated: 2026-12-17 18:50 UTC and 2026-12-17 12:50 CST (US Central). Supply slot 482712271.
+Last updated: 2026-12-18 18:39 UTC and 2026-12-18 12:39 CST (US Central). Supply slot 483106631.
 
 | Metric | Tokens | Share |
 | --- | ---: | --- |
@@ -47,17 +47,17 @@ Largest token accounts were taken from a full getProgramAccounts scan of this mi
 
 | # | Token account | Owner | Amount | % of supply | Label |
 | ---: | --- | --- | ---: | ---: | --- |
-| 1 | `CqB9eSKWoLszxYQVihafRggeJmEq96TqdiGwb9Xg1H6n` | `7Z82HCGMkKh1z9aXEduPTnZc42aRV3R3ruCxeh1XZgqn` | 266,201,892.031691 | 30.15% | Liquidity pool (PumpSwap) |
+| 1 | `CqB9eSKWoLszxYQVihafRggeJmEq96TqdiGwb9Xg1H6n` | `7Z82HCGMkKh1z9aXEduPTnZc42aRV3R3ruCxeh1XZgqn` | 266,090,356.93151 | 30.14% | Liquidity pool (PumpSwap) |
 | 2 | `8gMyiQthfzx4t1LyBJHQbZD5469P4CbW3wS4rW28KMrG` | `7upKqUpChoancUwHCEv7RWYnyrjqhq8U44syv1nV42kB` | 130,000,003.99992 | 14.72% | Jupiter Lock |
 | 3 | `4Sk5rB4TBFWvkDWFspbK3JWHwjsyUPiQSrcbcnTLJheD` | `Fi5k3MW1ycvx3cq2sXA7SxYyUPErjkZMfLNuGgA7fWU1` | 101,000,000 | 11.44% | Jupiter Lock |
 | 4 | `8pmngsdWyttyJPXoxTPLo4UYN9WgWHEYyouRgGNRAXvg` | `Gg2FhWHQwQAkjgGdEsq1JKWpPXVCtHL4FAwXpfe8HMyh` | 55,750,691.777823 | 6.31% | Jupiter Lock |
 | 5 | `EyqLVoWiQCSAGPyzDE3g2AvcpD1SDv6znysCA6U2kFqu` | `51EH7rNnbU5ZRvcCNNDuk16kevwbQE22uV9AZsRan7om` | 50,000,000 | 5.66% | Jupiter Lock |
 | 6 | `5gxYUPNtdY2qrnsA4FtEHP79UQjPsPYmCEJrAkVu7Asn` | `2uJKBDNLRVeHX2x5xdEMsBEgjpVP2pSsFLTv3kQ3CyXZ` | 39,583,333.333327 | 4.48% | Jupiter Lock |
-| 7 | `8wxsYwXzkZRGE7NBWGaMSLSF9LHp1BRQyzM9epAYaGuJ` | `G6qqhy358WzBfHAsUnnj3puPfUC6i7Ev3QaVBaaLMqoj` | 30,599,539.698506 | 3.47% | StakePoint |
+| 7 | `8wxsYwXzkZRGE7NBWGaMSLSF9LHp1BRQyzM9epAYaGuJ` | `G6qqhy358WzBfHAsUnnj3puPfUC6i7Ev3QaVBaaLMqoj` | 29,808,859.138273 | 3.38% | StakePoint |
 | 8 | `D8jPjPFTKVzy72beqpT9DmAzFCvT4Ta66sdRzZmWzUYe` | `2x62yXUrTWdwFssmmyyaioz7uoLrcGNnZUuCW9Pej9D7` | 28,164,576.443887 | 3.19% | — |
 | 9 | `5RRj2qz6BowFPUpLD6XP9UjPXqwaFRMXrfhxzTfHbipJ` | `6UTqKpUNe1NxThAfdF1HMXqw8TtLTDzuzrwTwvQNC9zZ` | 24,999,999.999996 | 2.83% | Jupiter Lock |
 | 10 | `5u1SSnsf3kVXV1GzLNuWHm7mNQnJvSo1yqUiRvAxMjQg` | `X8ACD4nKbSvurcgZR67yQkdTHjwYy9rwW6qhVGZaqpz` | 22,500,000 | 2.55% | Jupiter Lock |
-| 11 | `Fxot2Q3NDDCm9jZ59hhT7HQA7o7DsjjjxZmjzdHpDBtE` | `G6qqhy358WzBfHAsUnnj3puPfUC6i7Ev3QaVBaaLMqoj` | 19,367,771.080003 | 2.19% | StakePoint |
+| 11 | `Fxot2Q3NDDCm9jZ59hhT7HQA7o7DsjjjxZmjzdHpDBtE` | `G6qqhy358WzBfHAsUnnj3puPfUC6i7Ev3QaVBaaLMqoj` | 21,909,260.953699 | 2.48% | StakePoint |
 | 12 | `E1GJvJpjshycim3nyaa2whdbx1pnnDVPQZD8JwokNGt1` | `8CJPhy7xg4FAjeM7FqSBGMg9VeV28ELkbMmoab2i3MN1` | 17,777,777.77776 | 2.01% | Jupiter Lock |
 | 13 | `9ot5APgSYobTfTyHVb1pFSiGyd7EaFdCF5m9kx7MBWXH` | `F8cfionqBpGYSEdk5KbFBAfazvD2v9YE8ciZYdvCcP1q` | 17,733,333.333296 | 2.01% | Jupiter Lock |
 | 14 | `23cj9KNLZ9mQVT7CDu94iERPfDxtErLcC1gpzJ5m2fxq` | `6RjCHSkGut6yqyYCq94qhQCCkFSJdw3RWvJ3piMWwMc2` | 9,499,999.999962 | 1.08% | Jupiter Lock |
