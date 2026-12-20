@@ -8,10 +8,10 @@
     "original_supply_raw": "1000000000000000"
   },
   "updated_at": {
-    "date_utc": "2026-12-19",
-    "utc": "2026-12-19 18:07 UTC",
-    "us_central": "2026-12-19 12:07 CST",
-    "unix": 1797703677
+    "date_utc": "2026-12-20",
+    "utc": "2026-12-20 18:09 UTC",
+    "us_central": "2026-12-20 12:09 CST",
+    "unix": 1797790194
   },
   "rpc_endpoints": [
     "https://api.mainnet-beta.solana.com",
@@ -20,7 +20,7 @@
   "supply": {
     "raw": "882972387693392",
     "ui": "882972387.693392",
-    "slot": 483496256
+    "slot": 483896208
   },
   "burned": {
     "raw": "117027612306608",
@@ -154,13 +154,13 @@
           "total_claimed_amount": "1249315.221912",
           "cancelled_at": 0,
           "rule": "Before cliff_time, unlocked is 0. After that, unlocked = cliff_unlock_amount + amount_per_period * min(number_of_periods, floor((now - cliff_time) / frequency)). Full unlock is at cliff_time + frequency * number_of_periods.",
-          "unlocked_amount_raw": "1249315221912",
-          "unlocked_amount": "1249315.221912",
-          "periods_elapsed": 8,
+          "unlocked_amount_raw": "1405479624651",
+          "unlocked_amount": "1405479.624651",
+          "periods_elapsed": 9,
           "fully_unlocked_utc": "2033-10-15 18:40 UTC",
-          "next_unlock_utc": "2026-12-19 18:40 UTC"
+          "next_unlock_utc": "2026-12-26 18:40 UTC"
         },
-        "schedule_text": "Cliff 2026-10-17 18:40 UTC unlocks 0; then 156,164.402739 every 7 days for 365 periods; fully unlocks 2033-10-15 18:40 UTC; next unlock 2026-12-19 18:40 UTC; claimed 1,249,315.221912",
+        "schedule_text": "Cliff 2026-10-17 18:40 UTC unlocks 0; then 156,164.402739 every 7 days for 365 periods; fully unlocks 2033-10-15 18:40 UTC; next unlock 2026-12-26 18:40 UTC; claimed 1,249,315.221912",
         "percent_of_supply": "6.31"
       },
       {
