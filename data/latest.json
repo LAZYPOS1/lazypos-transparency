@@ -8,23 +8,23 @@
     "original_supply_raw": "1000000000000000"
   },
   "updated_at": {
-    "date_utc": "2026-12-21",
-    "utc": "2026-12-21 21:56 UTC",
-    "us_central": "2026-12-21 15:56 CST",
-    "unix": 1797890212
+    "date_utc": "2026-12-22",
+    "utc": "2026-12-22 20:13 UTC",
+    "us_central": "2026-12-22 14:13 CST",
+    "unix": 1797970428
   },
   "rpc_endpoints": [
     "https://api.mainnet-beta.solana.com",
     "https://solana-rpc.publicnode.com"
   ],
   "supply": {
-    "raw": "882972387693392",
-    "ui": "882972387.693392",
-    "slot": 484358373
+    "raw": "882972387693391",
+    "ui": "882972387.693391",
+    "slot": 484728633
   },
   "burned": {
-    "raw": "117027612306608",
-    "ui": "117027612.306608",
+    "raw": "117027612306609",
+    "ui": "117027612.306609",
     "percent_of_original": "11.70",
     "definition": "original supply minus current getTokenSupply. Not a holder balance, not a Jupiter escrow, and not the incinerator balance."
   },
@@ -270,13 +270,13 @@
           "total_claimed_amount": "24999999.999996",
           "cancelled_at": 0,
           "rule": "Before cliff_time, unlocked is 0. After that, unlocked = cliff_unlock_amount + amount_per_period * min(number_of_periods, floor((now - cliff_time) / frequency)). Full unlock is at cliff_time + frequency * number_of_periods.",
-          "unlocked_amount_raw": "24999999999996",
-          "unlocked_amount": "24999999.999996",
-          "periods_elapsed": 6,
+          "unlocked_amount_raw": "29166666666662",
+          "unlocked_amount": "29166666.666662",
+          "periods_elapsed": 7,
           "fully_unlocked_utc": "2027-05-23 09:30 UTC",
-          "next_unlock_utc": "2026-12-22 07:30 UTC"
+          "next_unlock_utc": "2027-01-21 17:30 UTC"
         },
-        "schedule_text": "Cliff 2026-05-23 09:30 UTC unlocks 0; then 4,166,666.666666 every 2,628,000 seconds (365/12 days) for 12 periods; fully unlocks 2027-05-23 09:30 UTC; next unlock 2026-12-22 07:30 UTC; claimed 24,999,999.999996",
+        "schedule_text": "Cliff 2026-05-23 09:30 UTC unlocks 0; then 4,166,666.666666 every 2,628,000 seconds (365/12 days) for 12 periods; fully unlocks 2027-05-23 09:30 UTC; next unlock 2027-01-21 17:30 UTC; claimed 24,999,999.999996",
         "percent_of_supply": "2.83"
       },
       {
@@ -678,8 +678,8 @@
     "definition": "LAZYPOS sent to the Solana incinerator address; no one holds its key, so these can never move. Still included in total supply because they were not burned via the token program."
   },
   "circulating_estimate": {
-    "raw": "392846729874064",
-    "ui": "392846729.874064",
+    "raw": "392846729874063",
+    "ui": "392846729.874063",
     "percent_of_supply": "44.49",
     "definition": "current supply minus Jupiter Lock token-account balances minus the incinerator balance. Estimate: staking pools are not separately identified, and liquidity-pool tokens are not subtracted."
   },
@@ -689,9 +689,9 @@
       "token_account": "CqB9eSKWoLszxYQVihafRggeJmEq96TqdiGwb9Xg1H6n",
       "owner": "7Z82HCGMkKh1z9aXEduPTnZc42aRV3R3ruCxeh1XZgqn",
       "owner_program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
-      "amount_raw": "265069894402743",
-      "amount": "265069894.402743",
-      "percent_of_supply": "30.02",
+      "amount_raw": "264975587421561",
+      "amount": "264975587.421561",
+      "percent_of_supply": "30.01",
       "label": "Liquidity pool (PumpSwap)"
     },
     {
