@@ -8,10 +8,10 @@
     "original_supply_raw": "1000000000000000"
   },
   "updated_at": {
-    "date_utc": "2026-12-24",
-    "utc": "2026-12-24 19:47 UTC",
-    "us_central": "2026-12-24 13:47 CST",
-    "unix": 1798141644
+    "date_utc": "2026-12-25",
+    "utc": "2026-12-25 19:34 UTC",
+    "us_central": "2026-12-25 13:34 CST",
+    "unix": 1798227289
   },
   "rpc_endpoints": [
     "https://api.mainnet-beta.solana.com",
@@ -20,7 +20,7 @@
   "supply": {
     "raw": "882972387693391",
     "ui": "882972387.693391",
-    "slot": 485519413
+    "slot": 485915558
   },
   "burned": {
     "raw": "117027612306609",
@@ -426,13 +426,13 @@
           "total_claimed_amount": "499999.999998",
           "cancelled_at": 0,
           "rule": "Before cliff_time, unlocked is 0. After that, unlocked = cliff_unlock_amount + amount_per_period * min(number_of_periods, floor((now - cliff_time) / frequency)). Full unlock is at cliff_time + frequency * number_of_periods.",
-          "unlocked_amount_raw": "499999999998",
-          "unlocked_amount": "499999.999998",
-          "periods_elapsed": 3,
+          "unlocked_amount_raw": "666666666664",
+          "unlocked_amount": "666666.666664",
+          "periods_elapsed": 4,
           "fully_unlocked_utc": "2031-08-24 16:35 UTC",
-          "next_unlock_utc": "2026-12-25 08:35 UTC"
+          "next_unlock_utc": "2027-01-24 18:35 UTC"
         },
-        "schedule_text": "Cliff 2026-08-25 16:35 UTC unlocks 0; then 166,666.666666 every 2,628,000 seconds (365/12 days) for 60 periods; fully unlocks 2031-08-24 16:35 UTC; next unlock 2026-12-25 08:35 UTC; claimed 499,999.999998",
+        "schedule_text": "Cliff 2026-08-25 16:35 UTC unlocks 0; then 166,666.666666 every 2,628,000 seconds (365/12 days) for 60 periods; fully unlocks 2031-08-24 16:35 UTC; next unlock 2027-01-24 18:35 UTC; claimed 499,999.999998",
         "percent_of_supply": "1.08"
       },
       {
@@ -689,9 +689,9 @@
       "token_account": "CqB9eSKWoLszxYQVihafRggeJmEq96TqdiGwb9Xg1H6n",
       "owner": "7Z82HCGMkKh1z9aXEduPTnZc42aRV3R3ruCxeh1XZgqn",
       "owner_program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
-      "amount_raw": "260708229364357",
-      "amount": "260708229.364357",
-      "percent_of_supply": "29.53",
+      "amount_raw": "260634798139872",
+      "amount": "260634798.139872",
+      "percent_of_supply": "29.52",
       "label": "Liquidity pool (PumpSwap)"
     },
     {
