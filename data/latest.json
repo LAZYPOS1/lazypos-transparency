@@ -8,10 +8,10 @@
     "original_supply_raw": "1000000000000000"
   },
   "updated_at": {
-    "date_utc": "2026-12-26",
-    "utc": "2026-12-26 18:38 UTC",
-    "us_central": "2026-12-26 12:38 CST",
-    "unix": 1798310317
+    "date_utc": "2026-12-27",
+    "utc": "2026-12-27 18:42 UTC",
+    "us_central": "2026-12-27 12:42 CST",
+    "unix": 1798396972
   },
   "rpc_endpoints": [
     "https://api.mainnet-beta.solana.com",
@@ -20,7 +20,7 @@
   "supply": {
     "raw": "882972387693391",
     "ui": "882972387.693391",
-    "slot": 486299787
+    "slot": 486700787
   },
   "burned": {
     "raw": "117027612306609",
@@ -29,9 +29,9 @@
     "definition": "original supply minus current getTokenSupply. Not a holder balance, not a Jupiter escrow, and not the incinerator balance."
   },
   "jupiter_lock": {
-    "locked_raw": "484938991152662",
-    "locked_ui": "484938991.152662",
-    "percent_of_supply": "54.92",
+    "locked_raw": "482032826333258",
+    "locked_ui": "482032826.333258",
+    "percent_of_supply": "54.59",
     "escrow_count_with_balance": 14,
     "zero_balance_escrow_count": 2,
     "vesting_accounts_scanned": 16,
@@ -131,11 +131,11 @@
         "token_accounts": [
           {
             "address": "8pmngsdWyttyJPXoxTPLo4UYN9WgWHEYyouRgGNRAXvg",
-            "amount_raw": "55594527375084",
-            "amount": "55594527.375084"
+            "amount_raw": "55438362972345",
+            "amount": "55438362.972345"
           }
         ],
-        "amount_raw": "55594527375084",
+        "amount_raw": "55438362972345",
         "schedule_decoded": true,
         "recipient": "74LSwKGqSVFkuCkbEgbmQrGd6BJDfBVPkBCAiL9AUS9p",
         "creator": "74LSwKGqSVFkuCkbEgbmQrGd6BJDfBVPkBCAiL9AUS9p",
@@ -150,18 +150,18 @@
           "amount_per_period_raw": "156164402739",
           "amount_per_period": "156164.402739",
           "number_of_periods": 365,
-          "total_claimed_amount_raw": "1405479624651",
-          "total_claimed_amount": "1405479.624651",
+          "total_claimed_amount_raw": "1561644027390",
+          "total_claimed_amount": "1561644.02739",
           "cancelled_at": 0,
           "rule": "Before cliff_time, unlocked is 0. After that, unlocked = cliff_unlock_amount + amount_per_period * min(number_of_periods, floor((now - cliff_time) / frequency)). Full unlock is at cliff_time + frequency * number_of_periods.",
-          "unlocked_amount_raw": "1405479624651",
-          "unlocked_amount": "1405479.624651",
-          "periods_elapsed": 9,
+          "unlocked_amount_raw": "1561644027390",
+          "unlocked_amount": "1561644.02739",
+          "periods_elapsed": 10,
           "fully_unlocked_utc": "2033-10-15 18:40 UTC",
-          "next_unlock_utc": "2026-12-26 18:40 UTC"
+          "next_unlock_utc": "2027-01-02 18:40 UTC"
         },
-        "schedule_text": "Cliff 2026-10-17 18:40 UTC unlocks 0; then 156,164.402739 every 7 days for 365 periods; fully unlocks 2033-10-15 18:40 UTC; next unlock 2026-12-26 18:40 UTC; claimed 1,405,479.624651",
-        "percent_of_supply": "6.30"
+        "schedule_text": "Cliff 2026-10-17 18:40 UTC unlocks 0; then 156,164.402739 every 7 days for 365 periods; fully unlocks 2033-10-15 18:40 UTC; next unlock 2027-01-02 18:40 UTC; claimed 1,561,644.02739",
+        "percent_of_supply": "6.28"
       },
       {
         "escrow": "51EH7rNnbU5ZRvcCNNDuk16kevwbQE22uV9AZsRan7om",
@@ -208,11 +208,11 @@
         "token_accounts": [
           {
             "address": "5gxYUPNtdY2qrnsA4FtEHP79UQjPsPYmCEJrAkVu7Asn",
-            "amount_raw": "39583333333327",
-            "amount": "39583333.333327"
+            "amount_raw": "37499999999994",
+            "amount": "37499999.999994"
           }
         ],
-        "amount_raw": "39583333333327",
+        "amount_raw": "37499999999994",
         "schedule_decoded": true,
         "recipient": "74LSwKGqSVFkuCkbEgbmQrGd6BJDfBVPkBCAiL9AUS9p",
         "creator": "74LSwKGqSVFkuCkbEgbmQrGd6BJDfBVPkBCAiL9AUS9p",
@@ -227,8 +227,8 @@
           "amount_per_period_raw": "2083333333333",
           "amount_per_period": "2083333.333333",
           "number_of_periods": 24,
-          "total_claimed_amount_raw": "10416666666665",
-          "total_claimed_amount": "10416666.666665",
+          "total_claimed_amount_raw": "12499999999998",
+          "total_claimed_amount": "12499999.999998",
           "cancelled_at": 0,
           "rule": "Before cliff_time, unlocked is 0. After that, unlocked = cliff_unlock_amount + amount_per_period * min(number_of_periods, floor((now - cliff_time) / frequency)). Full unlock is at cliff_time + frequency * number_of_periods.",
           "unlocked_amount_raw": "12499999999998",
@@ -237,8 +237,8 @@
           "fully_unlocked_utc": "2028-06-25 22:30 UTC",
           "next_unlock_utc": "2027-01-25 20:30 UTC"
         },
-        "schedule_text": "Cliff 2026-06-26 22:30 UTC unlocks 0; then 2,083,333.333333 every 2,628,000 seconds (365/12 days) for 24 periods; fully unlocks 2028-06-25 22:30 UTC; next unlock 2027-01-25 20:30 UTC; claimed 10,416,666.666665",
-        "percent_of_supply": "4.48"
+        "schedule_text": "Cliff 2026-06-26 22:30 UTC unlocks 0; then 2,083,333.333333 every 2,628,000 seconds (365/12 days) for 24 periods; fully unlocks 2028-06-25 22:30 UTC; next unlock 2027-01-25 20:30 UTC; claimed 12,499,999.999998",
+        "percent_of_supply": "4.25"
       },
       {
         "escrow": "X8ACD4nKbSvurcgZR67yQkdTHjwYy9rwW6qhVGZaqpz",
@@ -403,11 +403,11 @@
         "token_accounts": [
           {
             "address": "23cj9KNLZ9mQVT7CDu94iERPfDxtErLcC1gpzJ5m2fxq",
-            "amount_raw": "9499999999962",
-            "amount": "9499999.999962"
+            "amount_raw": "9333333333296",
+            "amount": "9333333.333296"
           }
         ],
-        "amount_raw": "9499999999962",
+        "amount_raw": "9333333333296",
         "schedule_decoded": true,
         "recipient": "74LSwKGqSVFkuCkbEgbmQrGd6BJDfBVPkBCAiL9AUS9p",
         "creator": "74LSwKGqSVFkuCkbEgbmQrGd6BJDfBVPkBCAiL9AUS9p",
@@ -422,8 +422,8 @@
           "amount_per_period_raw": "166666666666",
           "amount_per_period": "166666.666666",
           "number_of_periods": 60,
-          "total_claimed_amount_raw": "499999999998",
-          "total_claimed_amount": "499999.999998",
+          "total_claimed_amount_raw": "666666666664",
+          "total_claimed_amount": "666666.666664",
           "cancelled_at": 0,
           "rule": "Before cliff_time, unlocked is 0. After that, unlocked = cliff_unlock_amount + amount_per_period * min(number_of_periods, floor((now - cliff_time) / frequency)). Full unlock is at cliff_time + frequency * number_of_periods.",
           "unlocked_amount_raw": "666666666664",
@@ -432,8 +432,8 @@
           "fully_unlocked_utc": "2031-08-24 16:35 UTC",
           "next_unlock_utc": "2027-01-24 18:35 UTC"
         },
-        "schedule_text": "Cliff 2026-08-25 16:35 UTC unlocks 0; then 166,666.666666 every 2,628,000 seconds (365/12 days) for 60 periods; fully unlocks 2031-08-24 16:35 UTC; next unlock 2027-01-24 18:35 UTC; claimed 499,999.999998",
-        "percent_of_supply": "1.08"
+        "schedule_text": "Cliff 2026-08-25 16:35 UTC unlocks 0; then 166,666.666666 every 2,628,000 seconds (365/12 days) for 60 periods; fully unlocks 2031-08-24 16:35 UTC; next unlock 2027-01-24 18:35 UTC; claimed 666,666.666664",
+        "percent_of_supply": "1.06"
       },
       {
         "escrow": "iwYecboj4ndmXFJesGX5ojcPyxH8X9exX4eJSoHgoAo",
@@ -520,11 +520,11 @@
         "token_accounts": [
           {
             "address": "45xxmToxGLYT2hpLnjaMqK8QLMnc3c7VdPTfQeiaSV4D",
-            "amount_raw": "5000004166660",
-            "amount": "5000004.16666"
+            "amount_raw": "4500003749994",
+            "amount": "4500003.749994"
           }
         ],
-        "amount_raw": "5000004166660",
+        "amount_raw": "4500003749994",
         "schedule_decoded": true,
         "recipient": "74LSwKGqSVFkuCkbEgbmQrGd6BJDfBVPkBCAiL9AUS9p",
         "creator": "74LSwKGqSVFkuCkbEgbmQrGd6BJDfBVPkBCAiL9AUS9p",
@@ -539,8 +539,8 @@
           "amount_per_period_raw": "500000416666",
           "amount_per_period": "500000.416666",
           "number_of_periods": 12,
-          "total_claimed_amount_raw": "1000000833332",
-          "total_claimed_amount": "1000000.833332",
+          "total_claimed_amount_raw": "1500001249998",
+          "total_claimed_amount": "1500001.249998",
           "cancelled_at": 0,
           "rule": "Before cliff_time, unlocked is 0. After that, unlocked = cliff_unlock_amount + amount_per_period * min(number_of_periods, floor((now - cliff_time) / frequency)). Full unlock is at cliff_time + frequency * number_of_periods.",
           "unlocked_amount_raw": "1500001249998",
@@ -549,8 +549,8 @@
           "fully_unlocked_utc": "2027-09-23 12:09 UTC",
           "next_unlock_utc": "2027-01-23 04:09 UTC"
         },
-        "schedule_text": "Cliff 2026-09-23 12:09 UTC unlocks 0; then 500,000.416666 every 2,628,000 seconds (365/12 days) for 12 periods; fully unlocks 2027-09-23 12:09 UTC; next unlock 2027-01-23 04:09 UTC; claimed 1,000,000.833332",
-        "percent_of_supply": "0.57"
+        "schedule_text": "Cliff 2026-09-23 12:09 UTC unlocks 0; then 500,000.416666 every 2,628,000 seconds (365/12 days) for 12 periods; fully unlocks 2027-09-23 12:09 UTC; next unlock 2027-01-23 04:09 UTC; claimed 1,500,001.249998",
+        "percent_of_supply": "0.51"
       },
       {
         "escrow": "9qZCyEWdmZhyC8S4UJEUnjGDbw8tkZ6rmFf3BGzHmZr3",
@@ -678,9 +678,9 @@
     "definition": "LAZYPOS sent to the Solana incinerator address; no one holds its key, so these can never move. Still included in total supply because they were not burned via the token program."
   },
   "circulating_estimate": {
-    "raw": "397013396540729",
-    "ui": "397013396.540729",
-    "percent_of_supply": "44.96",
+    "raw": "399919561360133",
+    "ui": "399919561.360133",
+    "percent_of_supply": "45.29",
     "definition": "current supply minus Jupiter Lock token-account balances minus the incinerator balance. Estimate: staking pools are not separately identified, and liquidity-pool tokens are not subtracted."
   },
   "holders_top20": [
@@ -689,9 +689,9 @@
       "token_account": "CqB9eSKWoLszxYQVihafRggeJmEq96TqdiGwb9Xg1H6n",
       "owner": "7Z82HCGMkKh1z9aXEduPTnZc42aRV3R3ruCxeh1XZgqn",
       "owner_program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
-      "amount_raw": "260634798139872",
-      "amount": "260634798.139872",
-      "percent_of_supply": "29.52",
+      "amount_raw": "260279451346296",
+      "amount": "260279451.346296",
+      "percent_of_supply": "29.48",
       "label": "Liquidity pool (PumpSwap)"
     },
     {
@@ -719,9 +719,9 @@
       "token_account": "8pmngsdWyttyJPXoxTPLo4UYN9WgWHEYyouRgGNRAXvg",
       "owner": "Gg2FhWHQwQAkjgGdEsq1JKWpPXVCtHL4FAwXpfe8HMyh",
       "owner_program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
-      "amount_raw": "55594527375084",
-      "amount": "55594527.375084",
-      "percent_of_supply": "6.30",
+      "amount_raw": "55438362972345",
+      "amount": "55438362.972345",
+      "percent_of_supply": "6.28",
       "label": "Jupiter Lock"
     },
     {
@@ -739,9 +739,9 @@
       "token_account": "5gxYUPNtdY2qrnsA4FtEHP79UQjPsPYmCEJrAkVu7Asn",
       "owner": "2uJKBDNLRVeHX2x5xdEMsBEgjpVP2pSsFLTv3kQ3CyXZ",
       "owner_program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
-      "amount_raw": "39583333333327",
-      "amount": "39583333.333327",
-      "percent_of_supply": "4.48",
+      "amount_raw": "37499999999994",
+      "amount": "37499999.999994",
+      "percent_of_supply": "4.25",
       "label": "Jupiter Lock"
     },
     {
@@ -749,9 +749,9 @@
       "token_account": "Fxot2Q3NDDCm9jZ59hhT7HQA7o7DsjjjxZmjzdHpDBtE",
       "owner": "G6qqhy358WzBfHAsUnnj3puPfUC6i7Ev3QaVBaaLMqoj",
       "owner_program": "gLHaGJsZ6G7AXZxoDL9EsSWkRbKAWhFHi73gVfNXuzK",
-      "amount_raw": "31296908643069",
-      "amount": "31296908.643069",
-      "percent_of_supply": "3.54",
+      "amount_raw": "34358856903069",
+      "amount": "34358856.903069",
+      "percent_of_supply": "3.89",
       "label": "StakePoint"
     },
     {
@@ -759,9 +759,9 @@
       "token_account": "8wxsYwXzkZRGE7NBWGaMSLSF9LHp1BRQyzM9epAYaGuJ",
       "owner": "G6qqhy358WzBfHAsUnnj3puPfUC6i7Ev3QaVBaaLMqoj",
       "owner_program": "gLHaGJsZ6G7AXZxoDL9EsSWkRbKAWhFHi73gVfNXuzK",
-      "amount_raw": "29376433028249",
-      "amount": "29376433.028249",
-      "percent_of_supply": "3.33",
+      "amount_raw": "29158161145725",
+      "amount": "29158161.145725",
+      "percent_of_supply": "3.30",
       "label": "StakePoint"
     },
     {
@@ -819,9 +819,9 @@
       "token_account": "23cj9KNLZ9mQVT7CDu94iERPfDxtErLcC1gpzJ5m2fxq",
       "owner": "6RjCHSkGut6yqyYCq94qhQCCkFSJdw3RWvJ3piMWwMc2",
       "owner_program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
-      "amount_raw": "9499999999962",
-      "amount": "9499999.999962",
-      "percent_of_supply": "1.08",
+      "amount_raw": "9333333333296",
+      "amount": "9333333.333296",
+      "percent_of_supply": "1.06",
       "label": "Jupiter Lock"
     },
     {
@@ -859,9 +859,9 @@
       "token_account": "45xxmToxGLYT2hpLnjaMqK8QLMnc3c7VdPTfQeiaSV4D",
       "owner": "4mEe3AnkBJ4w8WCrwd1DK1APrSt5NMUuQDDZ3J9HVpyr",
       "owner_program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
-      "amount_raw": "5000004166660",
-      "amount": "5000004.16666",
-      "percent_of_supply": "0.57",
+      "amount_raw": "4500003749994",
+      "amount": "4500003.749994",
+      "percent_of_supply": "0.51",
       "label": "Jupiter Lock"
     },
     {
