@@ -2,7 +2,7 @@
 
 Figures are read straight from the Solana blockchain and updated daily.
 
-Last updated: 2026-12-28 23:40 UTC and 2026-12-28 17:40 CST (US Central). Supply slot 487182344.
+Last updated: 2026-12-29 21:04 UTC and 2026-12-29 15:04 CST (US Central). Supply slot 487537811.
 
 | Metric | Tokens | Share |
 | --- | ---: | --- |
